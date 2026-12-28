@@ -17,7 +17,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^22.22.0 || ^24.15.0 || >=26.0.0"
   },
   "license": "MIT"
 }
