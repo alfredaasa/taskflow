@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import { RedirectIfAuthenticated, RequireAuth } from "./auth/RequireAuth";
 import { Layout } from "./components/Layout";
 import { AuthPage } from "./pages/AuthPage";
+import { BoardsPage } from "./pages/BoardsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 export const routes = [
@@ -12,7 +13,7 @@ export const routes = [
         path: "/",
         element: (
           <RequireAuth>
-            <main className="page">Boards coming soon.</main>
+            <BoardsPage />
           </RequireAuth>
         ),
       },
