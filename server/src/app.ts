@@ -2,9 +2,10 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { config } from "./config.js";
+import type { Db } from "./db/index.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 
-export function createApp() {
+export function createApp(db: Db) {
   const app = express();
 
   app.use(helmet());
@@ -12,6 +13,7 @@ export function createApp() {
   app.use(express.json({ limit: "100kb" }));
 
   app.get("/api/health", (_req, res) => {
+    db.prepare("SELECT 1").get();
     res.json({ status: "ok" });
   });
 

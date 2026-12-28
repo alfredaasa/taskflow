@@ -7,7 +7,7 @@ A full-stack Kanban project board: create boards, organize work into columns, an
 ## Stack
 
 - **Client:** React, TypeScript, Vite
-- **Server:** Node.js, Express, TypeScript, Prisma (SQLite)
+- **Server:** Node.js, Express, TypeScript, SQLite (`node:sqlite`)
 
 ## License
 
