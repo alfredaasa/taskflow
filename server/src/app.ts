@@ -6,6 +6,7 @@ import type { Db } from "./db/index.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { createAuthRouter } from "./modules/auth/routes.js";
 import { createBoardRouter, createColumnRouter } from "./modules/boards/routes.js";
+import { createCardRouter } from "./modules/cards/routes.js";
 
 export function createApp(db: Db) {
   const app = express();
@@ -22,6 +23,7 @@ export function createApp(db: Db) {
   app.use("/api/auth", createAuthRouter(db));
   app.use("/api/boards", createBoardRouter(db));
   app.use("/api/columns", createColumnRouter(db));
+  app.use("/api/cards", createCardRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
